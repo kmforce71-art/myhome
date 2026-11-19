@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>개토 스튜디오 (Gaeto Studio) | AI 크리에이터 구민혜 & 뮤즈 개토</title>
+    <!-- 깔끔하고 가독성 좋은 Pretendard 및 Noto Sans KR 폰트 로드 -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================
+           1. CSS 변수 및 기본 디자인 토큰 설정
+           ========================================= */
+        :root {
+            --bg-cream: #FDFBF7;
+            --bg-sand: #F5EFE6;
+            --bg-card: #FFFFFF;
+            --choco-dark: #3B2820;      /* 장모 초코탄의 깊고 따뜻한 초코 브라운 */
+            --choco-medium: #5C4033;
+            --tan-gold: #D49A6A;        /* 초코탄 눈썹/볼 포인트의 따뜻한 탠 골드 */
+            --tan-light: #F2DFCE;
+            --peach-soft: #F9E5D8;
+            --text-main: #2D221D;
+            --text-muted: #6E5D55;
+            --border-soft: rgba(59, 40, 32, 0.1);
+            --shadow-soft: 0 12px 32px rgba(59, 40, 32, 0.06);
+            --shadow-hover: 0 20px 40px rgba(59, 40, 32, 0.12);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-pill: 9999px;
+            --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-main);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        body {
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* =========================================
+           2. 네비게이션 바 (Header)
+           ========================================= */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(253, 251, 247, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-soft);
+            transition: var(--transition);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 76px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: var(--choco-dark);
+            letter-spacing: -0.02em;
+        }
+
+        .logo-badge {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, var(--choco-dark), var(--choco-medium));
+            color: var(--tan-gold);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px rgba(59, 40, 32, 0.2);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--choco-dark);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--tan-gold);
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.6rem;
+            color: var(--choco-dark);
+            padding: 8px;
+        }
+
+        /* =========================================
+           3. 히어로 섹션 (Hero Section)
+           ========================================= */
+        .hero {
+            position: relative;
+            padding: 150px 0 110px;
+            background: radial-gradient(circle at 80% 20%, var(--peach-soft) 0%, transparent 50%),
+                        radial-gradient(circle at 15% 80%, var(--tan-light) 0%, transparent 45%),
+                        var(--bg-cream);
+            overflow: hidden;
+        }
+
+        /* 떠다니는 발자국 & 반짝이 애니메이션 */
+        .floating-elements {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .float-item {
+            position: absolute;
+            opacity: 0.35;
+            animation: floatUpDown 6s ease-in-out infinite;
+            user-select: none;
+        }
+
+        .float-item:nth-child(1) { top: 18%; left: 8%; font-size: 1.8rem; animation-delay: 0s; }
+        .float-item:nth-child(2) { top: 25%; right: 10%; font-size: 1.4rem; animation-delay: 1.5s; }
+        .float-item:nth-child(3) { bottom: 20%; left: 12%; font-size: 1.5rem; animation-delay: 3s; }
+        .float-item:nth-child(4) { top: 65%; right: 15%; font-size: 2rem; animation-delay: 2s; }
+        .float-item:nth-child(5) { top: 14%; left: 50%; font-size: 1.2rem; animation-delay: 4s; }
+
+        @keyframes floatUpDown {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-18px) rotate(8deg); }
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            align-items: center;
+            gap: 48px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-pill);
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--choco-medium);
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(59, 40, 32, 0.04);
+        }
+
+        .hero-title {
+            font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+            font-weight: 900;
+            line-height: 1.25;
+            letter-spacing: -0.03em;
+            color: var(--choco-dark);
+            margin-bottom: 22px;
+        }
+
+        .hero-title span.highlight {
+            color: var(--tan-gold);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 36px;
+            max-width: 540px;
+            word-break: keep-all;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 15px 28px;
+            border-radius: var(--radius-pill);
+            font-size: 1rem;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--choco-dark);
+            color: #FFFFFF;
+            box-shadow: 0 8px 20px rgba(59, 40, 32, 0.22);
+        }
+
+        .btn-primary:hover {
+            background: var(--choco-medium);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 26px rgba(59, 40, 32, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--choco-dark);
+            border: 1.5px solid var(--border-soft);
+        }
+
+        .btn-secondary:hover {
+            background: var(--tan-light);
+            border-color: var(--tan-gold);
+            transform: translateY(-3px);
+        }
+
+        /* 히어로 오른쪽 개토 일러스트 카드 */
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+        }
+
+        .muse-card {
+            background: var(--bg-card);
+            border-radius: 32px;
+            padding: 28px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--border-soft);
+            text-align: center;
+            width: 100%;
+            max-width: 380px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .muse-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .gaeto-avatar-wrap {
+            width: 210px;
+            height: 210px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, var(--peach-soft), var(--tan-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: inset 0 4px 12px rgba(59, 40, 32, 0.08);
+        }
+
+        .gaeto-badge-tag {
+            position: absolute;
+            bottom: 8px;
+            right: 4px;
+            background: var(--choco-dark);
+            color: #FFF;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .muse-card h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--choco-dark);
+            margin-bottom: 6px;
+        }
+
+        .muse-card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        /* =========================================
+           4. 공통 섹션 스타일
+           ========================================= */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 660px;
+            margin: 0 auto 60px;
+        }
+
+        .section-subtitle {
+            display: inline-block;
+            font-size: 0.88rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--tan-gold);
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+            font-weight: 800;
+            color: var(--choco-dark);
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+
+        .section-desc {
+            font-size: 1.02rem;
+            color: var(--text-muted);
+            word-break: keep-all;
+        }
+
+        /* =========================================
+           5. About 섹션 (구민혜 & 개토 스토리)
+           ========================================= */
+        .about-section {
+            background-color: var(--bg-sand);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        .about-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--border-soft);
+            transition: var(--transition);
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .about-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: var(--peach-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            margin-bottom: 22px;
+        }
+
+        .about-card h3 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--choco-dark);
+            margin-bottom: 14px;
+        }
+
+        .about-card p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            margin-bottom: 20px;
+            word-break: keep-all;
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag-item {
+            background: var(--bg-cream);
+            color: var(--choco-medium);
+            font-size: 0.84rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--border-soft);
+        }
+
+        /* =========================================
+           6. Portfolio / Works 섹션
+           ========================================= */
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 44px;
+        }
+
+        .filter-btn {
+            padding: 11px 22px;
+            border-radius: var(--radius-pill);
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover {
+            color: var(--choco-dark);
+            border-color: var(--tan-gold);
+        }
+
+        .filter-btn.active {
+            background: var(--choco-dark);
+            color: #FFFFFF;
+            border-color: var(--choco-dark);
+            box-shadow: 0 6px 16px rgba(59, 40, 32, 0.2);
+        }
+
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .work-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--border-soft);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .work-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .work-thumb {
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .work-thumb-icon {
+            font-size: 3.4rem;
+            margin-bottom: 8px;
+            transition: transform 0.35s ease;
+        }
+
+        .work-card:hover .work-thumb-icon {
+            transform: scale(1.12) rotate(-4deg);
+        }
+
+        .work-category-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--choco-dark);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: var(--radius-pill);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .work-body {
+            padding: 26px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .work-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--choco-dark);
+            margin-bottom: 10px;
+            line-height: 1.4;
+            word-break: keep-all;
+        }
+
+        .work-summary {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            flex: 1;
+            word-break: keep-all;
+        }
+
+        .work-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-soft);
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--tan-gold);
+        }
+
+        /* =========================================
+           7. AI Workflow & Tools 섹션
+           ========================================= */
+        .tools-section {
+            background: var(--bg-sand);
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 20px;
+        }
+
+        .tool-badge-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            padding: 24px 20px;
+            text-align: center;
+            border: 1px solid var(--border-soft);
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+        }
+
+        .tool-badge-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--tan-gold);
+        }
+
+        .tool-emoji {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .tool-name {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--choco-dark);
+            margin-bottom: 4px;
+        }
+
+        .tool-role {
+            font-size: 0.83rem;
+            color: var(--text-muted);
+        }
+
+        /* =========================================
+           8. Contact & Social Links 섹션
+           ========================================= */
+        .contact-box {
+            background: linear-gradient(135deg, var(--choco-dark) 0%, #4E352A 100%);
+            color: #FFFFFF;
+            border-radius: 32px;
+            padding: 64px 48px;
+            text-align: center;
+            box-shadow: 0 24px 48px rgba(59, 40, 32, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-box h2 {
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .contact-box p {
+            color: rgba(255, 255, 255, 0.82);
+            max-width: 560px;
+            margin: 0 auto 36px;
+            font-size: 1.05rem;
+            word-break: keep-all;
+        }
+
+        .contact-cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .contact-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #FFFFFF;
+            padding: 14px 24px;
+            border-radius: var(--radius-pill);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 0.96rem;
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .copy-badge {
+            background: var(--tan-gold);
+            color: var(--choco-dark);
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: var(--radius-pill);
+            margin-left: 4px;
+        }
+
+        .location-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+            color: var(--tan-light);
+            opacity: 0.9;
+        }
+
+        /* =========================================
+           9. Footer
+           ========================================= */
+        footer {
+            padding: 36px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-soft);
+        }
+
+        /* =========================================
+           10. 모달 팝업 (Modal Preview)
+           ========================================= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(30, 20, 15, 0.65);
+            backdrop-filter: blur(6px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border-radius: 28px;
+            max-width: 600px;
+            width: 100%;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+            transform: translateY(20px) scale(0.97);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .modal-overlay.open .modal-content {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--choco-dark);
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            z-index: 10;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background: var(--choco-dark);
+            color: #FFF;
+        }
+
+        .modal-banner {
+            height: 210px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 4.2rem;
+        }
+
+        .modal-body {
+            padding: 32px;
+        }
+
+        .modal-cat {
+            display: inline-block;
+            background: var(--peach-soft);
+            color: var(--choco-dark);
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: var(--radius-pill);
+            margin-bottom: 12px;
+        }
+
+        .modal-title {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--choco-dark);
+            margin-bottom: 14px;
+            line-height: 1.35;
+        }
+
+        .modal-desc {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            line-height: 1.7;
+            margin-bottom: 22px;
+            word-break: keep-all;
+        }
+
+        .modal-meta {
+            background: var(--bg-cream);
+            padding: 16px 20px;
+            border-radius: var(--radius-md);
+            font-size: 0.88rem;
+            color: var(--choco-medium);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        /* =========================================
+           11. 토스트 알림 (Toast Notification)
+           ========================================= */
+        .toast {
+            position: fixed;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--choco-dark);
+            color: #FFFFFF;
+            padding: 14px 26px;
+            border-radius: var(--radius-pill);
+            font-size: 0.95rem;
+            font-weight: 600;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+            z-index: 3000;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* =========================================
+           12. 반응형 디자인 (Responsive Breakpoints)
+           ========================================= */
+        @media (max-width: 960px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-desc {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-actions {
+                justify-content: center;
+            }
+            .works-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 720px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 76px;
+                left: 0;
+                width: 100%;
+                background: var(--bg-cream);
+                flex-direction: column;
+                padding: 24px;
+                gap: 20px;
+                border-bottom: 1px solid var(--border-soft);
+                box-shadow: 0 12px 24px rgba(0,0,0,0.06);
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .about-grid, .works-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-box {
+                padding: 44px 24px;
+            }
+            section {
+                padding: 72px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 네비게이션 헤더 -->
+    <header>
+        <div class="container nav-inner">
+            <a href="#" class="logo">
+                <div class="logo-badge">🐾</div>
+                <span>개토 스튜디오</span>
+            </a>
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#about">스튜디오 소개</a></li>
+                    <li><a href="#works">포트폴리오</a></li>
+                    <li><a href="#tools">AI 워크플로우</a></li>
+                    <li><a href="#contact">문의 및 소셜</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="메뉴 열기">☰</button>
+        </div>
+    </header>
+
+    <!-- 1. 히어로 섹션 -->
+    <section class="hero" id="home">
+        <!-- 떠다니는 발자국 & 반짝임 애니메이션 -->
+        <div class="floating-elements" aria-hidden="true">
+            <span class="float-item">🐾</span>
+            <span class="float-item">✨</span>
+            <span class="float-item">🤎</span>
+            <span class="float-item">🐾</span>
+            <span class="float-item">🌟</span>
+        </div>
+
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="hero-pill">
+                    <span>📍 Daejeon, Korea</span>
+                    <span>•</span>
+                    <span>AI Digital Creator & Storyteller</span>
+                </div>
+                <h1 class="hero-title">
+                    작은 발자국에서 시작되는<br>
+                    따뜻한 상상, <span class="highlight">개토 스튜디오</span>
+                </h1>
+                <p class="hero-desc">
+                    안녕하세요! AI 디지털 크리에이터 <strong>구민혜(밍혜)</strong>와 영원한 영감의 뮤즈 장모 초코탄 치와와 <strong>'개토'</strong>가 함께 만드는 감성 콘텐츠 창작소입니다. 동화책부터 AI 뮤직, 인터랙티브 웹까지 마음을 울리는 이야기를 빚어냅니다.
+                </p>
+                <div class="hero-actions">
+                    <a href="#works" class="btn btn-primary">작품 구경하기 ✨</a>
+                    <a href="#contact" class="btn btn-secondary">협업 및 소통하기 💌</a>
+                </div>
+            </div>
+
+            <!-- 장모 초코탄 치와와 '개토' 일러스트 카드 -->
+            <div class="hero-visual">
+                <div class="muse-card">
+                    <div class="gaeto-avatar-wrap">
+                        <!-- 장모 초코탄 치와와(개토) 커스텀 SVG 일러스트 -->
+                        <svg width="160" height="160" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="장모 초코탄 치와와 개토 일러스트">
+                            <!-- 풍성한 장모 귀 털 -->
+                            <path d="M48 75C25 45 20 20 42 18C62 16 76 48 80 68" fill="#4A3228"/>
+                            <path d="M152 75C175 45 180 20 158 18C138 16 124 48 120 68" fill="#4A3228"/>
+                            <!-- 귀 안쪽 탠 컬러 -->
+                            <path d="M52 68C38 48 35 30 48 28C60 27 68 48 72 64" fill="#D49A6A"/>
+                            <path d="M148 68C162 48 165 30 152 28C140 27 132 48 128 64" fill="#D49A6A"/>
+                            <!-- 장모 목/볼 털 장식 -->
+                            <path d="M42 115C30 130 36 155 58 160C75 175 125 175 142 160C164 155 170 130 158 115" fill="#5C4033"/>
+                            <!-- 얼굴 기본 (초코 브라운) -->
+                            <ellipse cx="100" cy="112" rx="54" ry="48" fill="#3B2820"/>
+                            <!-- 볼 & 입 주변 탠(Tan) 포인트 -->
+                            <ellipse cx="76" cy="126" rx="18" ry="15" fill="#D49A6A"/>
+                            <ellipse cx="124" cy="126" rx="18" ry="15" fill="#D49A6A"/>
+                            <ellipse cx="100" cy="130" rx="24" ry="19" fill="#E3B287"/>
+                            <!-- 매력 포인트 초코탄 눈썹 (Tan Eyebrows) -->
+                            <ellipse cx="76" cy="88" rx="9" ry="5" transform="rotate(-12 76 88)" fill="#D49A6A"/>
+                            <ellipse cx="124" cy="88" rx="9" ry="5" transform="rotate(12 124 88)" fill="#D49A6A"/>
+                            <!-- 초롱초롱한 큰 눈 -->
+                            <circle cx="77" cy="106" r="9.5" fill="#1A110D"/>
+                            <circle cx="123" cy="106" r="9.5" fill="#1A110D"/>
+                            <circle cx="74" cy="103" r="3.2" fill="#FFFFFF"/>
+                            <circle cx="120" cy="103" r="3.2" fill="#FFFFFF"/>
+                            <!-- 코 & 미소 -->
+                            <ellipse cx="100" cy="122" rx="7.5" ry="5.5" fill="#1A110D"/>
+                            <path d="M91 132Q100 140 109 132" stroke="#3B2820" stroke-width="3" stroke-linecap="round"/>
+                            <!-- 귀여운 핑크 혀 -->
+                            <path d="M96 135C96 142 104 142 104 135" fill="#F28B82"/>
+                        </svg>
+                        <span class="gaeto-badge-tag">Muse • 개토</span>
+                    </div>
+                    <h3>개토 (Gaeto)</h3>
+                    <p>장모 초코탄 치와와 • 스튜디오 명예 이사<br>언제나 밍혜 작가 곁을 지키는 영감의 원천</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. About 섹션 -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">About Gaeto Studio</span>
+                <h2 class="section-title">기술에 온기를 불어넣는 스토리텔링</h2>
+                <p class="section-desc">
+                    최신 생성형 AI 기술과 아날로그적 감성을 결합해, 남녀노소 누구나 미소 지을 수 있는 다채로운 디지털 콘텐츠를 창작합니다.
+                </p>
+            </div>
+
+            <div class="about-grid">
+                <!-- 크리에이터 구민혜 소개 -->
+                <div class="about-card">
+                    <div class="about-icon">👩‍🎨</div>
+                    <h3>크리에이터 구민혜 (밍혜)</h3>
+                    <p>
+                        대전(Daejeon)을 기반으로 활동하는 AI 디지털 크리에이터이자 스토리텔러입니다. 이미지, 영상, 음악, 그리고 인터랙티브 웹 기술까지 경계 없는 창작 도구를 활용해 머릿속 상상을 눈앞의 현실로 구현합니다.
+                    </p>
+                    <div class="tag-list">
+                        <span class="tag-item">#AI아티스트</span>
+                        <span class="tag-item">#동화스토리텔러</span>
+                        <span class="tag-item">#인터랙티브웹</span>
+                        <span class="tag-item">#대전크리에이터</span>
+                    </div>
+                </div>
+
+                <!-- 뮤즈 개토 & 창작 철학 -->
+                <div class="about-card">
+                    <div class="about-icon">🐶</div>
+                    <h3>뮤즈 '개토'와 창작 철학</h3>
+                    <p>
+                        스튜디오의 이름이자 마스코트인 '개토'는 초콜릿빛 털과 사랑스러운 탠 눈썹을 가진 장모 치와와입니다. 개토와 함께하는 소소하고 행복한 일상에서 길어 올린 다정한 시선으로, 지친 하루에 작은 쉼표가 되는 콘텐츠를 만듭니다.
+                    </p>
+                    <div class="tag-list">
+                        <span class="tag-item">#장모초코탄치와와</span>
+                        <span class="tag-item">#감성콘텐츠</span>
+                        <span class="tag-item">#따뜻한기술</span>
+                        <span class="tag-item">#해피투게더</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Portfolio / Works 섹션 -->
+    <section id="works">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Portfolio & Works</span>
+                <h2 class="section-title">개토 스튜디오의 창작물</h2>
+                <p class="section-desc">
+                    카테고리 탭을 눌러 동화책, AI 영상 및 음악, 그리고 직접 즐길 수 있는 인터랙티브 웹 작품들을 만나보세요. 카드를 클릭하면 상세 스토리를 확인할 수 있습니다.
+                </p>
+            </div>
+
+            <!-- 카테고리 필터 탭 -->
+            <div class="filter-tabs" role="tablist">
+                <button class="filter-btn active" data-filter="all">전체 보기 (All)</button>
+                <button class="filter-btn" data-filter="story">동화책 / 스토리</button>
+                <button class="filter-btn" data-filter="media">AI 영상 / 뮤직</button>
+                <button class="filter-btn" data-filter="web">웹 / 인터랙티브</button>
+            </div>
+
+            <!-- 포트폴리오 그리드 (JS로 동적 렌더링) -->
+            <div class="works-grid" id="worksGrid"></div>
+        </div>
+    </section>
+
+    <!-- 4. AI Workflow & Tools 섹션 -->
+    <section class="tools-section" id="tools">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">AI Workflow & Tools</span>
+                <h2 class="section-title">상상을 현실로 만드는 크리에이티브 툴킷</h2>
+                <p class="section-desc">
+                    각 분야 최고의 AI 툴과 웹 기술을 유기적으로 연결해 고품질의 스토리텔링 워크플로우를 구축합니다.
+                </p>
+            </div>
+
+            <div class="tools-grid">
+                <div class="tool-badge-card">
+                    <span class="tool-emoji">🎨</span>
+                    <div class="tool-name">Midjourney</div>
+                    <div class="tool-role">동화 일러스트 & 비주얼 아트</div>
+                </div>
+                <div class="tool-badge-card">
+                    <span class="tool-emoji">🎵</span>
+                    <div class="tool-name">Suno AI</div>
+                    <div class="tool-role">오리지널 테마곡 & BGM 작곡</div>
+                </div>
+                <div class="tool-badge-card">
+                    <span class="tool-emoji">🎬</span>
+                    <div class="tool-name">Kling AI</div>
+                    <div class="tool-role">시네마틱 AI 비디오 모션</div>
+                </div>
+                <div class="tool-badge-card">
+                    <span class="tool-emoji">🗣️</span>
+                    <div class="tool-name">Hedra</div>
+                    <div class="tool-role">캐릭터 립싱크 & 스토리텔링</div>
+                </div>
+                <div class="tool-badge-card">
+                    <span class="tool-emoji">🌊</span>
+                    <div class="tool-name">Google Flow</div>
+                    <div class="tool-role">AI 영상 연출 & 내러티브 흐름</div>
+                </div>
+                <div class="tool-badge-card">
+                    <span class="tool-emoji">💻</span>
+                    <div class="tool-name">HTML / CSS / JS</div>
+                    <div class="tool-role">인터랙티브 웹 & 미니게임</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Contact & Social Links 섹션 -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-box">
+                <h2>개토 스튜디오와 함께 이야기해요 🐾</h2>
+                <p>
+                    AI 콘텐츠 제작 협업, 동화 및 브랜딩 프로젝트 문의, 혹은 개토를 향한 따뜻한 인사까지 언제든 환영합니다!
+                </p>
+
+                <div class="contact-cards">
+                    <a href="https://www.instagram.com/guanggaeto" target="_blank" rel="noopener noreferrer" class="contact-item">
+                        <span>📸 Instagram</span>
+                        <span>@guanggaeto</span>
+                    </a>
+
+                    <a href="https://www.youtube.com/channel/UC6GceRCO9eiFXN6c_fhIrkg" target="_blank" rel="noopener noreferrer" class="contact-item">
+                        <span>▶️ YouTube</span>
+                        <span>개토 스튜디오 채널</span>
+                    </a>
+
+                    <button type="button" class="contact-item" id="copyEmailBtn" title="클릭하여 이메일 복사">
+                        <span>✉️ kmforce71@gmail.com</span>
+                        <span class="copy-badge">복사하기</span>
+                    </button>
+                </div>
+
+                <div class="location-tag">
+                    <span>📍 Based in Daejeon, South Korea (대한민국 대전광역시)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer>
+        <div class="container">
+            <p>© 2026 개토 스튜디오 (Gaeto Studio) • Created by 구민혜 (밍혜) & Muse 개토. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- 작품 상세 미리보기 모달 -->
+    <div class="modal-overlay" id="workModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-content">
+            <button class="modal-close" id="modalCloseBtn" aria-label="모달 닫기">✕</button>
+            <div class="modal-banner" id="modalBanner"></div>
+            <div class="modal-body">
+                <span class="modal-cat" id="modalCategory">카테고리</span>
+                <h3 class="modal-title" id="modalTitle">작품 제목</h3>
+                <p class="modal-desc" id="modalDesc">작품 상세 설명</p>
+                <div class="modal-meta">
+                    <div><strong>사용 툴:</strong> <span id="modalTools"></span></div>
+                    <div><strong>제작 노트:</strong> <span id="modalNote"></span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 이메일 복사 완료 토스트 알림 -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        <span>✅ 이메일 주소(kmforce71@gmail.com)가 클립보드에 복사되었습니다!</span>
+    </div>
+
+    <script>
+        /* =========================================
+           1. 포트폴리오 작품 데이터 정의
+           ========================================= */
+        const portfolioWorks = [
+            {
+                id: 1,
+                title: "쉿! 마을의 색깔이 몽땅 사라졌어요!",
+                category: "story",
+                categoryLabel: "동화책 / 스토리",
+                icon: "🎨",
+                bgGradient: "linear-gradient(135deg, #FDE8E0 0%, #F8D3C5 100%)",
+                summary: "어느 날 갑자기 흑백으로 변해버린 무지개 마을! 사라진 색깔을 되찾기 위해 떠나는 따뜻한 모험 그림책.",
+                description: "아이들의 상상력과 감수성을 자극하는 창작 AI 동화책입니다. 일관된 캐릭터 톤앤매너와 수채화풍의 따뜻한 일러스트를 통해 색깔이 가진 감정과 소중함을 들려줍니다.",
+                tools: "Midjourney, ChatGPT, Canva",
+                note: "다채로운 색감 대비와 따뜻한 스토리텔링이 돋보이는 대표 동화 프로젝트"
+            },
+            {
+                id: 2,
+                title: "그림자가 춤추는 밤",
+                category: "story",
+                categoryLabel: "동화책 / 스토리",
+                icon: "🌙",
+                bgGradient: "linear-gradient(135deg, #E5E0F5 0%, #D1C6EC 100%)",
+                summary: "모두가 잠든 고요한 밤, 달빛 아래 깨어나는 작은 그림자들의 신비롭고 포근한 야상곡 이야기.",
+                description: "어둠을 무서워하는 아이들에게 밤이 얼마나 다정하고 낭만적인 시간인지 알려주는 감성 스토리북입니다. 깊은 밤하늘의 색감과 은은한 빛 표현에 집중했습니다.",
+                tools: "Midjourney, Google Flow",
+                note: "빛과 그림자의 대비를 섬세하게 연출한 야간 감성 동화"
+            },
+            {
+                id: 3,
+                title: "꼬마 토끼 토리와 빛나는 도토리의 모험",
+                category: "story",
+                categoryLabel: "동화책 / 스토리",
+                icon: "🌰",
+                bgGradient: "linear-gradient(135deg, #F5EAD6 0%, #E8D3B0 100%)",
+                summary: "숲속의 작은 용기, 꼬마 토끼 토리가 신비한 빛을 품은 도토리를 따라 숲속 친구들을 돕는 성장 모험담.",
+                description: "작은 존재라도 누군가에게 큰 빛이 될 수 있다는 메시지를 담은 동화입니다. 숲속의 계절감과 포근한 동물 캐릭터들의 표정이 살아 숨 쉽니다.",
+                tools: "Midjourney, Claude, Book Design",
+                note: "자연 친화적인 색채와 따뜻한 우정을 그린 시리즈 작품"
+            },
+            {
+                id: 4,
+                title: "Happy Together (민혜 & 개토)",
+                category: "media",
+                categoryLabel: "AI 영상 / 뮤직",
+                icon: "🎶",
+                bgGradient: "linear-gradient(135deg, #FCE4EC 0%, #F8BBD0 100%)",
+                summary: "크리에이터 구민혜와 장모 초코탄 치와와 개토의 행복한 일상을 경쾌한 멜로디와 AI 영상으로 담은 테마 뮤직비디오.",
+                description: "Suno AI로 직접 작곡·작사한 밝고 사랑스러운 멜로디 위에, Kling AI와 Hedra를 활용해 개토와 민혜의 행복한 순간들을 생동감 넘치는 애니메이션 뮤직비디오로 완성했습니다.",
+                tools: "Suno AI, Kling AI, Hedra, Midjourney",
+                note: "개토 스튜디오의 시그니처 오리지널 사운드트랙 및 영상 프로젝트"
+            },
+            {
+                id: 5,
+                title: "개토의 꿈속 산책 (AI 시네마틱 쇼츠)",
+                category: "media",
+                categoryLabel: "AI 영상 / 뮤직",
+                icon: "🎬",
+                bgGradient: "linear-gradient(135deg, #E0F2F1 0%, #B2DFDB 100%)",
+                summary: "낮잠에 빠진 개토가 구름 위 간식 나라를 여행하는 몽글몽글한 분위기의 AI 단편 영상 및 릴스 시리즈.",
+                description: "인스타그램과 유튜브 쇼츠에서 사랑받는 숏폼 콘텐츠 시리즈입니다. 부드러운 카메라 무빙과 몽환적인 로파이(Lo-fi) 음악이 어우러져 힐링을 선사합니다.",
+                tools: "Google Flow, Kling AI, Suno AI",
+                note: "SNS 채널에서 높은 공감을 얻은 힐링 숏폼 시리즈"
+            },
+            {
+                id: 6,
+                title: "개토의 간식 찾기 & 인터랙티브 웹 플레이그라운드",
+                category: "web",
+                categoryLabel: "웹 / 인터랙티브",
+                icon: "🕹️",
+                bgGradient: "linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%)",
+                summary: "브라우저에서 바로 즐길 수 있는 개토 테마의 웹 미니게임 및 감성 인터랙티브 스토리 웹 애플리케이션.",
+                description: "단순히 읽고 보는 것을 넘어 사용자가 직접 클릭하고 반응하며 즐길 수 있는 웹 경험을 만듭니다. 가볍고 빠른 순수 웹 기술로 모바일과 PC 어디서나 부드럽게 작동합니다.",
+                tools: "HTML5, CSS3, Vanilla JavaScript",
+                note: "스토리텔링과 웹 인터랙션을 결합한 창작 실험실"
+            }
+        ];
+
+        /* =========================================
+           2. DOM 요소 참조 및 렌더링 로직
+           ========================================= */
+        const worksGrid = document.getElementById('worksGrid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const workModal = document.getElementById('workModal');
+        const modalCloseBtn = document.getElementById('modalCloseBtn');
+        const copyEmailBtn = document.getElementById('copyEmailBtn');
+        const toast = document.getElementById('toast');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        // 포트폴리오 카드 렌더링 함수
+        function renderWorks(filter = 'all') {
+            worksGrid.innerHTML = '';
+            const filtered = filter === 'all'
+                ? portfolioWorks
+                : portfolioWorks.filter(item => item.category === filter);
+
+            filtered.forEach(work => {
+                const card = document.createElement('article');
+                card.className = 'work-card';
+                card.setAttribute('tabindex', '0');
+                card.setAttribute('role', 'button');
+                card.setAttribute('aria-label', `${work.title} 상세 보기`);
+
+                card.innerHTML = `
+                    <div class="work-thumb" style="background: ${work.bgGradient};">
+                        <span class="work-category-badge">${work.categoryLabel}</span>
+                        <div class="work-thumb-icon">${work.icon}</div>
+                    </div>
+                    <div class="work-body">
+                        <h3 class="work-title">${work.title}</h3>
+                        <p class="work-summary">${work.summary}</p>
+                        <div class="work-footer">
+                            <span>자세히 보기</span>
+                            <span>→</span>
+                        </div>
+                    </div>
+                `;
+
+                // 클릭 및 엔터키 이벤트로 모달 열기
+                card.addEventListener('click', () => openModal(work));
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openModal(work);
+                    }
+                });
+
+                worksGrid.appendChild(card);
+            });
+        }
+
+        // 카테고리 필터 탭 이벤트
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderWorks(btn.dataset.filter);
+            });
+        });
+
+        /* =========================================
+           3. 모달 미리보기 제어
+           ========================================= */
+        function openModal(work) {
+            const modalBanner = document.getElementById('modalBanner');
+            modalBanner.style.background = work.bgGradient;
+            modalBanner.textContent = work.icon;
+
+            document.getElementById('modalCategory').textContent = work.categoryLabel;
+            document.getElementById('modalTitle').textContent = work.title;
+            document.getElementById('modalDesc').textContent = work.description;
+            document.getElementById('modalTools').textContent = work.tools;
+            document.getElementById('modalNote').textContent = work.note;
+
+            workModal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            workModal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        modalCloseBtn.addEventListener('click', closeModal);
+        workModal.addEventListener('click', (e) => {
+            if (e.target === workModal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && workModal.classList.contains('open')) {
+                closeModal();
+            }
+        });
+
+        /* =========================================
+           4. 이메일 원클릭 복사 & 토스트 알림
+           ========================================= */
+        let toastTimeout;
+
+        function showToast() {
+            toast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        copyEmailBtn.addEventListener('click', () => {
+            const email = 'kmforce71@gmail.com';
+            // iFrame 환경에서도 안정적으로 동작하도록 execCommand 폴백 포함
+            const tempInput = document.createElement('textarea');
+            tempInput.value = email;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast();
+            } catch (err) {
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(email).then(showToast);
+                }
+            }
+            document.body.removeChild(tempInput);
+        });
+
+        /* =========================================
+           5. 모바일 메뉴 토글
+           ========================================= */
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // 초기 포트폴리오 렌더링 실행
+        renderWorks('all');
+    </script>
+</body>
+</html>
