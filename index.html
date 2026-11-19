@@ -338,6 +338,22 @@
             object-fit: cover;
             border-radius: 50%;
             display: block;
+            cursor: pointer;
+            background-color: #1A110D;
+        }
+
+        /* 전체화면 시 원본 영상 비율(contain) 및 사각형으로 온전히 표시 */
+        .gaeto-video:fullscreen,
+        .gaeto-video:-webkit-full-screen,
+        .gaeto-video:-moz-full-screen,
+        .gaeto-video:-ms-fullscreen {
+            object-fit: contain !important;
+            border-radius: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            max-width: 100vw !important;
+            max-height: 100vh !important;
+            background-color: #000000 !important;
         }
 
         .video-control-bar {
@@ -1028,20 +1044,20 @@
                 <div class="muse-card">
                     <div class="gaeto-avatar-outer">
                         <div class="gaeto-avatar-wrap">
-                            <video id="gaeto-hero-video" src="SMALL.mp4" autoplay muted loop playsinline class="gaeto-video" title="뮤즈 개토 영상"></video>
+                            <video id="gaeto-hero-video" src="SMALL.mp4" loop playsinline preload="auto" class="gaeto-video" title="뮤즈 개토 영상 (클릭 시 재생/일시정지)"></video>
                         </div>
                         <span class="gaeto-badge-tag">Muse • 개토</span>
                     </div>
 
                     <!-- 비디오 재생/음향/화면 컨트롤 버튼 바 -->
                     <div class="video-control-bar" role="toolbar" aria-label="개토 영상 제어기">
-                        <button type="button" id="btn-video-play" class="video-ctrl-btn" title="재생 / 일시정지" aria-label="일시정지">
-                            <span class="ctrl-icon" id="icon-play">⏸</span>
-                            <span class="ctrl-label" id="text-play">일시정지</span>
+                        <button type="button" id="btn-video-play" class="video-ctrl-btn" title="재생 / 일시정지" aria-label="재생">
+                            <span class="ctrl-icon" id="icon-play">▶</span>
+                            <span class="ctrl-label" id="text-play">재생</span>
                         </button>
-                        <button type="button" id="btn-video-volume" class="video-ctrl-btn" title="소리 켜기 / 음소거" aria-label="소리 켜기">
-                            <span class="ctrl-icon" id="icon-volume">🔇</span>
-                            <span class="ctrl-label" id="text-volume">음소거</span>
+                        <button type="button" id="btn-video-volume" class="video-ctrl-btn" title="소리 켜기 / 음소거" aria-label="소리 켬">
+                            <span class="ctrl-icon" id="icon-volume">🔊</span>
+                            <span class="ctrl-label" id="text-volume">소리 켬</span>
                         </button>
                         <button type="button" id="btn-video-fullscreen" class="video-ctrl-btn" title="전체화면 보기" aria-label="전체화면">
                             <span class="ctrl-icon">⛶</span>
@@ -1472,14 +1488,26 @@
         const btnFullscreen = document.getElementById('btn-video-fullscreen');
 
         if (heroVideo && btnPlay && btnVolume && btnFullscreen) {
-            // 재생 / 일시정지 토글
-            btnPlay.addEventListener('click', () => {
+            // 기본 상태: 정지 상태로 시작, 볼륨은 켬 상태
+            heroVideo.pause();
+            heroVideo.muted = false;
+
+            const togglePlay = () => {
                 if (heroVideo.paused) {
-                    heroVideo.play();
+                    heroVideo.play().catch(() => {
+                        // 사용자 브라우저 자동재생/음향 정책 대응
+                        heroVideo.muted = true;
+                        updateVolumeUI();
+                        heroVideo.play();
+                    });
                 } else {
                     heroVideo.pause();
                 }
-            });
+            };
+
+            // 재생 / 일시정지 버튼 및 비디오 클릭 시 토글
+            btnPlay.addEventListener('click', togglePlay);
+            heroVideo.addEventListener('click', togglePlay);
 
             heroVideo.addEventListener('play', () => {
                 iconPlay.textContent = '⏸';
@@ -1529,6 +1557,19 @@
                     }
                 }
             });
+
+            // 전체화면 진입/해제 시 컨트롤바 표시 및 원본 비율 복원 제어
+            const handleFullscreenChange = () => {
+                const isFull = !!(document.fullscreenElement || document.webkitFullscreenElement);
+                if (isFull) {
+                    heroVideo.controls = true; // 전체화면에서는 비디오 기본 컨트롤바 제공
+                } else {
+                    heroVideo.controls = false; // 복귀 시 깔끔한 원형 인터페이스 유지
+                }
+            };
+
+            document.addEventListener('fullscreenchange', handleFullscreenChange);
+            document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
         }
     </script>
 </body>
